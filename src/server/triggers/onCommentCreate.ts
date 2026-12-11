@@ -3,7 +3,7 @@ import { Context } from "hono";
 import { fixCommentTriggerEvent } from "@fsvreddit/fsv-devvit-web-helpers";
 import { handlePostOrCommentSubmitEvent } from "../core";
 
-export const onCommentCreate = async (c: Context): Promise<Response> => {
+export const onCommentCreate = async (c: Context) => {
     const event = await fixCommentTriggerEvent(await c.req.json<OnCommentCreateRequest>());
 
     if (!event.comment?.id || !event.author?.name) {

@@ -368,8 +368,8 @@
         }
     },
     "triggers": {
-        "onAppInstall": "/internal/triggers/app-install-or-upgrade",
-        "onAppUpgrade": "/internal/triggers/app-install-or-upgrade",
+        "onAppInstall": "/internal/triggers/app-install",
+        "onAppUpgrade": "/internal/triggers/app-upgrade",
         "onCommentCreate": "/internal/triggers/comment-create",
         "onModAction": "/internal/triggers/mod-action",
         "onPostCreate": "/internal/triggers/post-create"

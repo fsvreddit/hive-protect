@@ -5,7 +5,7 @@ import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 import { addMinutes } from "date-fns";
 import { APPROVALS_KEY, setCleanupForUser } from "../core";
 
-export const onModAction = async (c: Context): Promise<Response> => {
+export const onModAction = async (c: Context) => {
     const event = await c.req.json<OnModActionRequest>();
 
     if (await hasEventBeenHandled(`ModAction:${event.action}:${event.moderator?.name}:${event.actionedAt}`, { expiration: addMinutes(new Date(), 10) })) {

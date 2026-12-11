@@ -4,7 +4,7 @@ import { Context } from "hono";
 import { createCronJobsIfNotPresent, removeQueuedEntriesOlderThan } from "../core";
 import { subHours } from "date-fns";
 
-export const onAppInstallOrUpgrade = async (c: Context): Promise<Response> => {
+export const onAppInstallOrUpgrade = async (c: Context) => {
     console.log("Starting app install/upgrade tasks.");
 
     // Clear down scheduled tasks and re-add.

@@ -2,7 +2,7 @@ import { SettingsValidationRequest, SettingsValidationResponse } from "@devvit/w
 import type { Context } from "hono";
 import { trimLeadingWWW } from "../core";
 
-export const handleValidateDomains = async (c: Context): Promise<Response> => {
+export const handleValidateDomains = async (c: Context) => {
     const { value } = await c.req.json<SettingsValidationRequest<string>>();
 
     if (value && value.length > 0) {

@@ -1,3 +1,29 @@
-export * from "./checkUserQueue.js";
-export * from "./cleanupDeletedAccounts.js";
-export * from "./sendDailyDigest.js";
+import { DevvitRouteDefinition, DevvitRouteType } from "devvit-routes-helper";
+import { SchedulerJob } from "../core";
+import { handleCheckUserQueueJob } from "./checkUserQueue.js";
+import { handleCleanupDeletedAccountsJob } from "./cleanupDeletedAccounts.js";
+import { handleSendDailyDigestJob } from "./sendDailyDigest.js";
+
+export type { ProcessUserCheckQueueData } from "./checkUserQueue.js";
+export type { CleanupDeletedAccountsJobData } from "./cleanupDeletedAccounts.js";
+
+export const taskRoutes: DevvitRouteDefinition = [
+    {
+        type: DevvitRouteType.Task,
+        jobName: SchedulerJob.CheckUserQueue,
+        path: "/internal/tasks/check-user-queue",
+        handler: handleCheckUserQueueJob,
+    },
+    {
+        type: DevvitRouteType.Task,
+        jobName: SchedulerJob.CleanupDeletedAccounts,
+        path: "/internal/tasks/cleanup-deleted-accounts",
+        handler: handleCleanupDeletedAccountsJob,
+    },
+    {
+        type: DevvitRouteType.Task,
+        jobName: SchedulerJob.DailyDigest,
+        path: "/internal/tasks/send-daily-digest",
+        handler: handleSendDailyDigestJob,
+    },
+];

@@ -4,7 +4,7 @@ import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 import { addMinutes } from "date-fns";
 import { sendDailyDigest } from "../core";
 
-export const handleSendDailyDigestJob = async (c: Context): Promise<Response> => {
+export const handleSendDailyDigestJob = async (c: Context) => {
     if (await hasEventBeenHandled("job:SendDailyDigest", { expiration: addMinutes(new Date(), 1) })) {
         return c.json<TaskResponse>({ message: "send daily digest job already handled" }, 200);
     }

@@ -7,10 +7,10 @@ export type CleanupDeletedAccountsJobData = {
     fromCron: boolean;
 };
 
-export const handleCleanupDeletedAccountsJob = async (c: Context): Promise<Response> => {
+export const handleCleanupDeletedAccountsJob = async (c: Context) => {
     const jobRequest = await c.req.json<TaskRequest<CleanupDeletedAccountsJobData>>();
 
     await cleanupDeletedAccounts(jobRequest);
 
-    return c.json<TaskResponse>({ message: "check queue job completed" }, 200);
+    return c.json<TaskResponse>({ message: "cleanup deleted accounts job completed" }, 200);
 };

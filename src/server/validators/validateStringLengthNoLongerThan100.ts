@@ -1,7 +1,7 @@
 import { SettingsValidationRequest, SettingsValidationResponse } from "@devvit/web/shared";
 import type { Context } from "hono";
 
-export const handleStringNoLongerThan100 = async (c: Context): Promise<Response> => {
+export const handleStringNoLongerThan100 = async (c: Context) => {
     const { value } = await c.req.json<SettingsValidationRequest<string>>();
 
     if (value !== undefined && value.length > 100) {

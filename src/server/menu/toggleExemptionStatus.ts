@@ -4,7 +4,7 @@ import { Context } from "hono";
 import { getPostOrCommentById } from "@fsvreddit/fsv-devvit-web-helpers";
 import { getUserExemptionKey, setCleanupForUser, userIsExemptByMenu } from "../core";
 
-export const handleToggleExemptionStatusMenu = async (c: Context): Promise<Response> => {
+export const handleToggleExemptionStatusMenu = async (c: Context) => {
     const targetId = context.commentId ?? context.postId;
     if (!targetId) {
         return c.json<UiResponse>({

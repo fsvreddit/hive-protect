@@ -7,7 +7,7 @@ export type ProcessUserCheckQueueData = {
     fromCron: boolean;
 };
 
-export const handleCheckUserQueueJob = async (c: Context): Promise<Response> => {
+export const handleCheckUserQueueJob = async (c: Context) => {
     const jobRequest = await c.req.json<TaskRequest<ProcessUserCheckQueueData>>();
 
     await processUserCheckQueue(jobRequest);

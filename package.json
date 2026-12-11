@@ -11,13 +11,15 @@
     "type-check": "tsc --build && tsc --build --clean"
   },
   "dependencies": {
-    "@devvit/start": "0.15.3",
-    "@devvit/web": "0.15.3",
-    "@fsvreddit/fsv-devvit-web-helpers": "^0.2.6",
+    "@devvit/shared-types": "0.15.7",
+    "@devvit/start": "0.15.7",
+    "@devvit/web": "0.15.7",
+    "@fsvreddit/fsv-devvit-web-helpers": "^1.0.0",
     "@hono/node-server": "^2.1.4",
     "date-fns": "^4.0.0",
+    "devvit-routes-helper": "^0.0.5",
     "escape-string-regexp": "^5.0.0",
-    "hono": "^4.13.13",
+    "hono": "^5.0.1",
     "json2md": "^2.0.3",
     "lodash": "^4.17.21",
     "pluralize": "^8.0.0",
@@ -29,9 +31,9 @@
     "@types/lodash": "^4.14.202",
     "@types/node": "^26.2.0",
     "@types/pluralize": "^0.0.33",
-    "devvit": "0.15.3",
+    "devvit": "0.15.7",
     "eslint": "^10.0.2",
-    "typescript": "6.0.2",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "^8.0.0",
     "vitest": "^5.0.4"
   }
