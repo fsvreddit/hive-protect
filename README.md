@@ -40,7 +40,7 @@ The app will only check a user's history once every 24 hours to avoid flooding t
 
 The app will never action a user based on content in the subreddit the app is installed in.
 
-Hive Protector only looks back at a user's most recent 100 posts/comments, so detection will not be possible on older content.
+Hive Protector only looks back at a user's most recent 500 posts/comments, so detection will not be possible on older content.
 
 ## Example use cases
 
@@ -63,10 +63,10 @@ All data is automatically removed if the app is uninstalled. If a user deletes t
 
 For older changes, please see the [change log](https://github.com/fsvreddit/hive-protect/blob/main/changelog.md).
 
-### v2.1.5
+### v2.1.6
 
-* Reduce load on Devvit infrastructure on subreddits with lower activity
-* Update Devvit version and migrate to Devvit Web app development style
+* Improve efficiency of looking up if a subreddit is NSFW
+* Look back further in user history for problematic content
 
 ## Feedback
 

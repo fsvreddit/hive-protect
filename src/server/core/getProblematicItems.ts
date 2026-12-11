@@ -1,10 +1,10 @@
-import { Comment, context, GetUserOverviewOptions, Post, reddit, redis, SettingsValues } from "@devvit/web/server";
+import { cache, Comment, context, GetUserOverviewOptions, Post, reddit, redis, SettingsValues } from "@devvit/web/server";
 import { isT1, isT3, T1, T3 } from "@devvit/web/shared";
 import { sum, uniq } from "lodash";
 import { AppSetting, ContentTypeToActOn, isUserBlockingAppAccount } from ".";
 import { domainFromUrlString, trimLeadingWWW } from "./utility.js";
 import pluralize from "pluralize";
-import { addHours, addWeeks, subDays } from "date-fns";
+import { addHours, subDays } from "date-fns";
 import escapeStringRegexp from "escape-string-regexp";
 import { getUserExtended, getUserSocialLinks, isContributor, isModerator } from "@fsvreddit/fsv-devvit-web-helpers";
 
@@ -166,8 +166,7 @@ export async function problematicItemsFound (userName: string, kind: "link" | "c
 
     const userOverviewOptions: GetUserOverviewOptions = {
         username: userName,
-        limit: 100,
-        pageSize: 100,
+        limit: 500,
         sort: "new",
     };
 
@@ -328,20 +327,15 @@ export async function problematicItemsFound (userName: string, kind: "link" | "c
 }
 
 async function subIsNsfw (subredditName: string): Promise<boolean> {
-    const subNsfwCacheKey = `subredditisnsfw:${subredditName}`;
-    const cachedResult = await redis.get(subNsfwCacheKey);
-    if (cachedResult !== undefined) {
-        return JSON.parse(cachedResult) as boolean;
-    }
-
-    let nsfw: boolean;
-    try {
-        const subreddit = await reddit.getSubredditInfoByName(subredditName);
-        nsfw = subreddit.isNsfw ?? false;
-    } catch {
-        nsfw = false;
-    }
-
-    await redis.set(subNsfwCacheKey, JSON.stringify(nsfw), { expiration: addWeeks(new Date(), 1) });
-    return nsfw;
+    return cache(async () => {
+        try {
+            const subreddit = await reddit.getSubredditInfoByName(subredditName);
+            return subreddit.isNsfw ?? false;
+        } catch {
+            return false;
+        }
+    }, {
+        key: `subIsNsfw:${subredditName}`,
+        ttl: 86400, // one day in seconds
+    });
 }

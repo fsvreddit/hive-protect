@@ -1,5 +1,10 @@
 # Change log for Hive Protector
 
+### v2.1.5
+
+* Reduce load on Devvit infrastructure on subreddits with lower activity
+* Update Devvit version and migrate to Devvit Web app development style
+
 ### v2.1.3
 
 * Mitigate against duplicate actions if Dev Platform is having issues
