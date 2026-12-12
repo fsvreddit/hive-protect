@@ -1,8 +1,8 @@
 import { redis, ScheduledCronJob, ScheduledJob, scheduler } from "@devvit/web/server";
-import { CHECK_QUEUE_KEY, SchedulerJob } from ".";
+import { AppSetting, CHECK_QUEUE_KEY, SchedulerJob } from ".";
 import pluralize from "pluralize";
 import { CleanupDeletedAccountsJobData, ProcessUserCheckQueueData } from "../tasks";
-import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
+import { hasEventBeenHandled, UpgradeNotifierData } from "@fsvreddit/fsv-devvit-web-helpers";
 import { addMinutes, addSeconds } from "date-fns";
 
 export async function createCronJobsIfNotPresent () {
@@ -36,12 +36,30 @@ export async function createCronJobsIfNotPresent () {
         });
     }
 
+    const upgradeNotifierJobs = jobs.filter(job => job.name === SchedulerJob.UpgradeNotifier as string);
+    if (upgradeNotifierJobs.length === 0) {
+        const randomMinute = Math.floor(Math.random() * 60);
+        const randomHour = Math.floor(Math.random() * 24);
+        await scheduler.runJob<UpgradeNotifierData>({
+            name: SchedulerJob.UpgradeNotifier,
+            cron: `${randomMinute} ${randomHour} * * *`,
+            data: {
+                appFriendlyName: "Hive Protector",
+                settingName: AppSetting.UpgradeNotifierEnabled,
+            },
+        });
+    }
+
     if (cleanupJobs.length > 1) {
         jobsToRemove.push(...cleanupJobs.slice(1));
     }
 
     if (dailyDigestJobs.length > 1) {
         jobsToRemove.push(...dailyDigestJobs.slice(1));
+    }
+
+    if (upgradeNotifierJobs.length > 1) {
+        jobsToRemove.push(...upgradeNotifierJobs.slice(1));
     }
 
     if (jobsToRemove.length > 0) {

@@ -350,6 +350,18 @@
                                 "defaultValue": false
                             }
                         }
+                    },
+                    "group_UpgradeNotifier": {
+                        "type": "group",
+                        "label": "Upgrade Notifier",
+                        "fields": {
+                            "upgradeNotifierEnabled": {
+                                "type": "boolean",
+                                "label": "Enable Upgrade Notifier",
+                                "helpText": "Notifies moderators about available upgrades for Hive Protector.",
+                                "defaultValue": true
+                            }
+                        }
                     }
                 }
             }
@@ -378,7 +390,8 @@
         "tasks": {
             "checkUserQueue": "/internal/tasks/check-user-queue",
             "cleanupDeletedAccounts": "/internal/tasks/cleanup-deleted-accounts",
-            "dailyDigest": "/internal/tasks/send-daily-digest"
+            "dailyDigest": "/internal/tasks/send-daily-digest",
+            "upgradeNotifier": "/internal/tasks/upgrade-notifier"
         }
     },
     "menu": {

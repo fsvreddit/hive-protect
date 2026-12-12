@@ -63,7 +63,12 @@ All data is automatically removed if the app is uninstalled. If a user deletes t
 
 For older changes, please see the [change log](https://github.com/fsvreddit/hive-protect/blob/main/changelog.md).
 
-### v2.1.6
+### v2.1.9
+
+* No longer fails to add a mod note if the mod note would be too long (it gets shortened to the max length instead)
+* If one action fails, others will now continue rather than failing all actions
+
+### v2.1.8
 
 * Improve efficiency of looking up if a subreddit is NSFW
 * Look back further in user history for problematic content

@@ -88,16 +88,16 @@ export async function actionUser (userName: string, targetId: T1 | T3, problemat
 
     const target = await getPostOrCommentById(targetId);
 
-    const actions: Promise<void>[] = [];
-
     for (const Action of ALL_ACTIONS) {
         const actionInstance = new Action(target, problematicItemsResult, appSettings);
         if (actionInstance.isModuleEnabled()) {
-            actions.push(actionInstance.execute());
+            try {
+                await actionInstance.execute();
+            } catch (error) {
+                console.error(`Error executing action ${Action.name}:`, error);
+            }
         }
     }
 
     await queueUserForDigest(userName, targetId, target.permalink, problematicItemsResult);
-
-    await Promise.all(actions);
 }

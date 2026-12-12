@@ -3,6 +3,7 @@ import { SchedulerJob } from "../core";
 import { handleCheckUserQueueJob } from "./checkUserQueue.js";
 import { handleCleanupDeletedAccountsJob } from "./cleanupDeletedAccounts.js";
 import { handleSendDailyDigestJob } from "./sendDailyDigest.js";
+import { handleUpgradeNotifier } from "@fsvreddit/fsv-devvit-web-helpers";
 
 export type { ProcessUserCheckQueueData } from "./checkUserQueue.js";
 export type { CleanupDeletedAccountsJobData } from "./cleanupDeletedAccounts.js";
@@ -25,5 +26,11 @@ export const taskRoutes: DevvitRouteDefinition = [
         jobName: SchedulerJob.DailyDigest,
         path: "/internal/tasks/send-daily-digest",
         handler: handleSendDailyDigestJob,
+    },
+    {
+        type: DevvitRouteType.Task,
+        jobName: SchedulerJob.UpgradeNotifier,
+        path: "/internal/tasks/upgrade-notifier",
+        handler: handleUpgradeNotifier,
     },
 ];

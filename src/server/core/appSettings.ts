@@ -62,6 +62,9 @@ export enum AppSetting {
     AntiBlockCheckerEnable = "antiBlockCheckerEnabled",
     AntiBlockCheckerAddModNote = "antiBlockCheckerAddModNote",
 
+    // Upgrade notifier options
+    UpgradeNotifierEnabled = "upgradeNotifierEnabled",
+
     // App scoped settings
     SitewideBannedDomains = "sitewideBannedDomains",
     VerboseLogs = "verboseLogs",

@@ -27,7 +27,11 @@ export class ActionAddModnote extends ActionBase {
 
         const promises: Promise<unknown>[] = [];
         if (modNoteType === "native" || modNoteType === "both") {
-            promises.push(this.addNativeNote(this.target, modNote, "ABUSE_WARNING"));
+            let nativeNote = modNote;
+            if (nativeNote.length > 250) {
+                nativeNote = nativeNote.slice(0, 247) + "...";
+            }
+            promises.push(this.addNativeNote(this.target, nativeNote, "ABUSE_WARNING"));
         }
 
         if (modNoteType === "toolbox" || modNoteType === "both") {
